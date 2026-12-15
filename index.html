@@ -741,8 +741,8 @@ footer a { color: var(--pink); }
   html += '</tr></tbody>';
   document.getElementById('cal').innerHTML = html;
 
-  // start on the song of the day
-  select(dayNumber % total, false);
+  // start on top song
+  select(0, false);
   syncHeight();
   scrollToCurrent();
 })();
