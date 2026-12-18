@@ -4,6 +4,8 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Addy Carter's playlist: a collection of favorite tracks." />
+<meta name="theme-color" content="#5F7D52" />
 <title>Playlist | Addy Carter</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
@@ -24,8 +26,9 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-/* Everything is sized in rem, so the whole page scales evenly from phones to big monitors */
-html { font-size: clamp(15px, 0.55vw + 11px, 19px); }
+/* Everything is sized in rem, so the whole page scales evenly from phones to big
+   monitors. The rem values keep a reader's own browser text size working. */
+html { font-size: clamp(0.94rem, 0.55vw + 0.69rem, 1.19rem); }
 
 body {
   font-family: var(--sans);
@@ -57,8 +60,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--forest); outlin
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: clamp(1rem, 4vw, 3rem);
-  padding: 2.4rem 1rem;
+  gap: clamp(0.9rem, 3.5vw, 2.4rem);
+  padding: clamp(1.3rem, 3.2vw, 2.1rem) 1rem;
   background-color: var(--green);
   background-image: radial-gradient(circle, rgba(246,201,216,0.4) 0.14rem, transparent 0.18rem);
   background-size: 1.4rem 1.4rem;
@@ -82,6 +85,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--forest); outlin
   font-size: 1.5rem;
   line-height: 1;
   letter-spacing: 0.35em;
+  /* letter-spacing adds a gap after the last character; this takes it back
+     so the ornaments sit the same distance from the title on both sides */
+  margin-right: -0.35em;
   white-space: nowrap;
 }
 
@@ -163,11 +169,16 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--forest); outlin
 
 /* PLAYLIST */
 .list {
+  position: relative; /* scroll positions are measured inside this box */
   height: 30rem;
   overflow-y: auto;
+  overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--rose) var(--pink-soft);
 }
+.list::-webkit-scrollbar { width: 0.6rem; }
+.list::-webkit-scrollbar-track { background: var(--pink-soft); }
+.list::-webkit-scrollbar-thumb { background: var(--rose); border-radius: 999px; }
 .track {
   font: inherit;
   color: inherit;
@@ -185,10 +196,14 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--forest); outlin
 .track:hover { background: var(--pink-soft); }
 .track.active { background: var(--pink); }
 .track-cover { width: 2.9rem; height: 2.9rem; flex-shrink: 0; border-radius: 0.4rem; object-fit: cover; background: var(--pink-soft); }
-.track-text { flex: 1; min-width: 0; }
+.track-text { flex: 0 1 auto; min-width: 0; }
 .track-title { display: block; font-family: var(--serif); font-size: 1.05rem; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .track-artist { display: block; font-size: 0.88rem; color: var(--rose-dark); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.track-num { font-size: 0.8rem; color: var(--green); }
+.track-num { order: -1; flex-shrink: 0; width: 2rem; text-align: right; font-size: 0.8rem; color: var(--green); }
+/* a note on the rows that play right here on the page */
+.track-yt { flex-shrink: 0; margin-right: auto; font-size: 0.85rem; color: var(--rose); }
+/* rows with no note still push the rest of the row to the left */
+.track-text:last-child { margin-right: auto; }
 
 /* NAV */
 .nav-list { list-style: none; }
@@ -234,8 +249,10 @@ footer a { color: var(--pink); }
 
 /* MEDIUM SCREENS */
 @media (max-width: 1100px) {
-  .layout { grid-template-columns: 13.5rem minmax(0, 1fr) 9.5rem; gap: 0.8rem; padding: 0.8rem; }
+  .layout { grid-template-columns: 13.5rem minmax(0, 1fr) 10rem; gap: 0.8rem; padding: 0.8rem; }
   .side, .center { gap: 0.8rem; }
+  .shuffle { font-size: 0.82rem; padding: 0.5rem 0.3rem; }
+  .track-num { width: 1.6rem; }
 }
 
 /* SMALL SCREENS: one column, widgets in a sensible order */
@@ -280,7 +297,7 @@ footer a { color: var(--pink); }
         <h2 class="box-title">Now playing</h2>
         <div class="box-body player">
           <div class="cover-wrap" id="pWrap"><img id="pCover" src="" alt="" /></div>
-          <div class="info">
+          <div class="info" aria-live="polite">
             <span class="t" id="pTitle"></span>
             <span class="a" id="pArtist"></span>
             <div class="controls">
@@ -582,6 +599,8 @@ footer a { color: var(--pink); }
 
   <footer>
     <a href="mailto:agc5787@psu.edu">agc5787@psu.edu</a>
+    &nbsp;&#9733;&nbsp;
+    <a href="https://www.linkedin.com/in/addycarter/" target="_blank" rel="noopener">linkedin.com/in/addycarter</a>
   </footer>
 
 </div>
@@ -604,6 +623,15 @@ footer a { color: var(--pink); }
   tracks.forEach(function (t, i) {
     t.querySelector('.track-num').textContent = '#' + (total - i);
     t.addEventListener('click', function () { select(i, false); });
+
+    // mark the rows that play on the page rather than opening a YouTube search
+    if (t.getAttribute('data-yt')) {
+      var badge = document.createElement('span');
+      badge.className = 'track-yt';
+      badge.textContent = '\u266A';
+      badge.title = 'Plays on this page';
+      t.appendChild(badge);
+    }
   });
 
   function videoId(url) {
@@ -641,8 +669,9 @@ footer a { color: var(--pink); }
     stopVideo();
     current = (i + total) % total;
     var t = tracks[current];
-    tracks.forEach(function (o) { o.classList.remove('active'); });
+    tracks.forEach(function (o) { o.classList.remove('active'); o.removeAttribute('aria-current'); });
     t.classList.add('active');
+    t.setAttribute('aria-current', 'true');
 
     var name = t.querySelector('.track-title').textContent;
     cover.src = t.querySelector('img').getAttribute('src');
@@ -661,7 +690,7 @@ footer a { color: var(--pink); }
 
   function scrollToCurrent() {
     var t = tracks[current];
-    list.scrollTop = t.offsetTop - (list.clientHeight - t.offsetHeight) / 2;
+    list.scrollTop = Math.max(0, t.offsetTop - (list.clientHeight - t.offsetHeight) / 2);
   }
 
   playBtn.addEventListener('click', function () {
