@@ -4,6 +4,8 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="This page is not on the playlist." />
+<meta name="theme-color" content="#5F7D52" />
 <title>Track not found | Addy Carter</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
@@ -24,7 +26,7 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { font-size: clamp(15px, 0.55vw + 11px, 19px); }
+html { font-size: clamp(0.94rem, 0.55vw + 0.69rem, 1.19rem); }
 
 body {
   font-family: var(--sans);
@@ -39,6 +41,8 @@ body {
   min-height: 100vh;
   display: flex;
   align-items: center;
+  /* "safe" keeps the top of the card reachable on short screens */
+  align-items: safe center;
   justify-content: center;
 }
 
@@ -58,8 +62,8 @@ a:focus-visible { outline: 3px solid var(--forest); outline-offset: 2px; }
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: clamp(1rem, 4vw, 2.5rem);
-  padding: 2.4rem 1rem;
+  gap: clamp(0.9rem, 3.5vw, 2.2rem);
+  padding: clamp(1.1rem, 2.6vw, 1.7rem) 1rem;
   background-color: var(--green);
   background-image: radial-gradient(circle, rgba(246,201,216,0.4) 0.14rem, transparent 0.18rem);
   background-size: 1.4rem 1.4rem;
@@ -69,7 +73,7 @@ a:focus-visible { outline: 3px solid var(--forest); outline-offset: 2px; }
   font-family: var(--serif);
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(3.4rem, 14vw, 6rem);
+  font-size: clamp(3rem, 12vw, 5rem);
   line-height: 1;
   color: var(--cream);
   text-shadow:
@@ -77,7 +81,7 @@ a:focus-visible { outline: 3px solid var(--forest); outline-offset: 2px; }
     2px 2px 0 var(--rose), -2px -2px 0 var(--rose), 2px -2px 0 var(--rose), -2px 2px 0 var(--rose),
     4px 5px 0 var(--forest);
 }
-.orn { color: var(--pink); font-size: 1.5rem; line-height: 1; letter-spacing: 0.35em; white-space: nowrap; }
+.orn { color: var(--pink); font-size: 1.5rem; line-height: 1; letter-spacing: 0.35em; margin-right: -0.35em; white-space: nowrap; }
 
 .content { padding: 1.2rem; }
 .box { background: #fff; border: 2px solid var(--pink); border-radius: 0.7rem; overflow: hidden; }
@@ -95,8 +99,18 @@ a:focus-visible { outline: 3px solid var(--forest); outline-offset: 2px; }
   background-size: 0.75rem 0.75rem;
   border-bottom: 2px solid var(--pink);
 }
-.box-body { padding: 1.5rem 1rem; text-align: center; }
-.box-body .song { font-family: var(--serif); font-size: 1.6rem; line-height: 1.25; }
+.box-body { padding: 1.3rem 1rem; text-align: center; }
+.box-body img {
+  width: 100%;
+  max-width: 9.5rem;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 1rem;
+  border: 2px solid var(--pink);
+  border-radius: 0.5rem;
+}
+.box-body .song { font-family: var(--serif); font-size: 1.5rem; line-height: 1.25; }
 .box-body .artist { display: block; margin-top: 0.3rem; color: var(--rose-dark); }
 .box-body .note { margin-top: 1rem; font-size: 0.95rem; }
 .back {
@@ -111,6 +125,16 @@ a:focus-visible { outline: 3px solid var(--forest); outline-offset: 2px; }
   text-decoration: none;
 }
 .back:hover { background: var(--rose-dark); }
+
+footer {
+  text-align: center;
+  padding: 0.9rem 1rem;
+  font-size: 0.85rem;
+  color: var(--cream);
+  background: var(--green);
+  border-top: 3px solid var(--rose);
+}
+footer a { color: var(--pink); }
 
 @media (max-width: 480px) {
   .orn { display: none; }
@@ -131,6 +155,7 @@ a:focus-visible { outline: 3px solid var(--forest); outline-offset: 2px; }
     <section class="box">
       <h2 class="box-title">Track not found</h2>
       <div class="box-body">
+        <img src="/covers/i-still-havent-found-what-im-looking-for.png" alt="The Joshua Tree album cover" />
         <p class="song">I Still Haven&rsquo;t Found What I&rsquo;m Looking For</p>
         <span class="artist">U2</span>
         <p class="note">This page isn&rsquo;t on the playlist.</p>
@@ -138,6 +163,12 @@ a:focus-visible { outline: 3px solid var(--forest); outline-offset: 2px; }
       </div>
     </section>
   </main>
+
+  <footer>
+    <a href="mailto:agc5787@psu.edu">agc5787@psu.edu</a>
+    &nbsp;&#9733;&nbsp;
+    <a href="https://www.linkedin.com/in/addycarter/" target="_blank" rel="noopener">linkedin.com/in/addycarter</a>
+  </footer>
 
 </div>
 
